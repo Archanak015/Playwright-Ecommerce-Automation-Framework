@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment secrets (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+
+# Playwright & test artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+reports/html-report/
+reports/allure-results/
+reports/allure-report/
+reports/*.log
+reports/*.json
+screenshots/*.png
+videos/*.webm
+traces/*.zip
+
+# Keep empty artifact directories tracked
+!reports/.gitkeep
+!screenshots/.gitkeep
+!videos/.gitkeep
+!traces/.gitkeep
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+*.log
+npm-debug.log*

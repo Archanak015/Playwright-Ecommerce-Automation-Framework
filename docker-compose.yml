@@ -1,0 +1,32 @@
+services:
+  playwright-e2e:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: playwright-ecommerce-e2e
+    env_file:
+      - .env.example
+    environment:
+      - CI=true
+      - TEST_ENV=qa
+      - HEADLESS=true
+    volumes:
+      - ./reports:/app/reports
+      - ./screenshots:/app/screenshots
+      - ./videos:/app/videos
+      - ./traces:/app/traces
+    command: ['sh', '-c', 'npm test && npm run allure:generate']
+
+  playwright-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: playwright-ecommerce-api
+    env_file:
+      - .env.example
+    environment:
+      - CI=true
+      - TEST_ENV=qa
+    volumes:
+      - ./reports:/app/reports
+    command: ['npm', 'run', 'test:api']

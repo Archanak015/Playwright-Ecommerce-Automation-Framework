@@ -1,0 +1,9 @@
+# Default repository owners
+* @qa-automation-maintainers
+
+# Critical framework & CI paths
+/.github/ @qa-automation-maintainers
+/config/ @qa-automation-maintainers
+/fixtures/ @qa-automation-maintainers
+/reporters/ @qa-automation-maintainers
+/playwright.config.js @qa-automation-maintainers

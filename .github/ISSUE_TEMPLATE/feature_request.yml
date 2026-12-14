@@ -1,0 +1,27 @@
+name: Feature Request
+description: Propose a new test suite, utility helper, reporter, or CI improvement
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement / Motivation
+      description: Describe the automation gap or workflow bottleneck this solves.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Outline the API, page object, fixture, or CI design.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Implementation Scope
+      options:
+        - label: Includes Page Object / Utility updates
+        - label: Includes automated test coverage
+        - label: Updates README / documentation

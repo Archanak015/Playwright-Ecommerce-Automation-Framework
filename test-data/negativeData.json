@@ -1,0 +1,50 @@
+{
+  "login": {
+    "invalidUser": {
+      "username": "non_existent_user",
+      "password": "wrong_password_123"
+    },
+    "emptyFields": {
+      "username": "",
+      "password": ""
+    },
+    "expectedErrors": {
+      "invalidCredentials": "Epic sadface: Username and password do not match any user in this service",
+      "emptyUsername": "Epic sadface: Username is required",
+      "emptyPassword": "Epic sadface: Password is required",
+      "lockedOut": "Epic sadface: Sorry, this user has been locked out."
+    }
+  },
+  "checkout": {
+    "invalidCustomers": {
+      "missingFirstName": {
+        "firstName": "",
+        "lastName": "Sharma",
+        "postalCode": "560001"
+      },
+      "missingLastName": {
+        "firstName": "Aarav",
+        "lastName": "",
+        "postalCode": "560001"
+      },
+      "missingPostalCode": {
+        "firstName": "Aarav",
+        "lastName": "Sharma",
+        "postalCode": ""
+      },
+      "allEmpty": {
+        "firstName": "",
+        "lastName": "",
+        "postalCode": ""
+      }
+    },
+    "expectedErrors": {
+      "firstNameRequired": "Error: First Name is required",
+      "lastNameRequired": "Error: Last Name is required",
+      "postalCodeRequired": "Error: Postal Code is required"
+    }
+  },
+  "api": {
+    "nonExistentPost": "/posts/999999"
+  }
+}

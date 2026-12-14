@@ -1,0 +1,10 @@
+node_modules
+.git
+.env
+reports/html-report
+reports/allure-report
+reports/allure-results
+test-results
+screenshots/*.png
+videos/*.webm
+traces/*.zip

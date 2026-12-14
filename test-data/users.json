@@ -1,0 +1,38 @@
+{
+  "standardUser": {
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "description": "Standard user with full working storefront experience"
+  },
+  "lockedOutUser": {
+    "username": "locked_out_user",
+    "password": "secret_sauce",
+    "description": "Locked out account expected to trigger lock error"
+  },
+  "problemUser": {
+    "username": "problem_user",
+    "password": "secret_sauce",
+    "expectedBrokenImageToken": "sl-404",
+    "description": "Problem user exhibiting broken product images"
+  },
+  "performanceGlitchUser": {
+    "username": "performance_glitch_user",
+    "password": "secret_sauce",
+    "maxExpectedLoginMs": 15000,
+    "description": "User experiencing intentional login latency"
+  },
+  "invalidUser": {
+    "username": "non_existent_user",
+    "password": "wrong_password_123"
+  },
+  "emptyFields": {
+    "username": "",
+    "password": ""
+  },
+  "expectedErrors": {
+    "invalidCredentials": "Epic sadface: Username and password do not match any user in this service",
+    "emptyUsername": "Epic sadface: Username is required",
+    "emptyPassword": "Epic sadface: Password is required",
+    "lockedOut": "Epic sadface: Sorry, this user has been locked out."
+  }
+}

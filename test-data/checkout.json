@@ -1,0 +1,46 @@
+{
+  "validCustomer": {
+    "firstName": "Aarav",
+    "lastName": "Sharma",
+    "postalCode": "560001"
+  },
+  "checkoutProducts": ["Sauce Labs Backpack", "Sauce Labs Fleece Jacket"],
+  "invalidCustomers": {
+    "missingFirstName": {
+      "firstName": "",
+      "lastName": "Sharma",
+      "postalCode": "560001"
+    },
+    "missingLastName": {
+      "firstName": "Aarav",
+      "lastName": "",
+      "postalCode": "560001"
+    },
+    "missingPostalCode": {
+      "firstName": "Aarav",
+      "lastName": "Sharma",
+      "postalCode": ""
+    },
+    "whitespaceOnly": {
+      "firstName": "   ",
+      "lastName": "   ",
+      "postalCode": "   "
+    },
+    "allEmpty": {
+      "firstName": "",
+      "lastName": "",
+      "postalCode": ""
+    }
+  },
+  "expectedErrors": {
+    "firstNameRequired": "Error: First Name is required",
+    "lastNameRequired": "Error: Last Name is required",
+    "postalCodeRequired": "Error: Postal Code is required"
+  },
+  "confirmation": {
+    "header": "Thank you for your order!",
+    "message": "Your order has been dispatched, and will arrive just as fast as the pony can get there!",
+    "paymentInfoPrefix": "SauceCard",
+    "shippingInfo": "Free Pony Express Delivery!"
+  }
+}

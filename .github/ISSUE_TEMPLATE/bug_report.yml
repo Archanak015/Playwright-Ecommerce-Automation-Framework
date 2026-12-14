@@ -1,0 +1,44 @@
+name: Bug Report
+description: Report a test failure, framework defect, or CI regression
+title: '[Bug]: '
+labels: ['bug', 'triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please provide reproducible details below.
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: Clear summary of the unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact command, spec file, and browser/environment flags used.
+      placeholder: |
+        1. Set TEST_ENV=qa in .env
+        2. Run `npm run test:chrome`
+        3. Observe failure in ...
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser / Project
+      options:
+        - chromium
+        - firefox
+        - webkit
+        - api
+        - all
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, Screenshots, or Trace Output
+      description: Paste relevant lines from `reports/failures.log` or terminal output.

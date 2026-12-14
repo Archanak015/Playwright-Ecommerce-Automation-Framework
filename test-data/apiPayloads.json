@@ -1,0 +1,21 @@
+{
+  "endpoints": {
+    "posts": "/posts",
+    "singlePost": "/posts/1",
+    "users": "/users"
+  },
+  "expectedHeaders": {
+    "contentType": "application/json"
+  },
+  "createPostPayload": {
+    "title": "Enterprise Playwright Automation Post",
+    "body": "Validating REST API CRUD lifecycle and JSON schema compliance.",
+    "userId": 1
+  },
+  "updatePostPayload": {
+    "id": 1,
+    "title": "Updated Playwright Automation Post",
+    "body": "Updated payload verified via PUT endpoint.",
+    "userId": 1
+  }
+}

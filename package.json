@@ -1,0 +1,65 @@
+{
+  "name": "playwright-ecommerce-automation-framework",
+  "version": "1.0.0",
+  "description": "Enterprise-grade Playwright E-commerce UI & API test automation framework built with JavaScript (ES6+), Page Object Model, Allure reporting, and GitHub Actions CI/CD.",
+  "type": "module",
+  "main": "playwright.config.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:chrome": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test tests/login tests/inventory tests/cart tests/checkout --project=chromium",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:parallel": "playwright test --workers=4",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report reports/html-report",
+    "allure": "allure generate reports/allure-results --clean -o reports/allure-report && allure open reports/allure-report",
+    "allure:generate": "allure generate reports/allure-results --clean -o reports/allure-report",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"**/*.{js,json,yml,yaml,md}\"",
+    "format:check": "prettier --check \"**/*.{js,json,yml,yaml,md}\"",
+    "clean": "node -e \"import('fs').then(fs => ['reports/html-report','reports/allure-results','reports/allure-report','reports/custom-summary.json','reports/test-results.json','test-results'].forEach(p => fs.rmSync(p, {recursive:true, force:true})))\"",
+    "prepare": "node -e \"import('fs').then(async fs => { if (fs.existsSync('.git')) { const cp = await import('child_process'); cp.execSync('npx husky', { stdio: 'inherit' }); } })\""
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "qa",
+    "page-object-model",
+    "saucedemo",
+    "allure-report",
+    "api-testing",
+    "e2e-testing"
+  ],
+  "author": "Senior QA Automation Engineer",
+  "license": "MIT",
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@faker-js/faker": "^9.3.0",
+    "@playwright/test": "^1.49.1",
+    "ajv": "^8.17.1",
+    "allure-commandline": "^2.32.0",
+    "allure-playwright": "^3.0.7",
+    "dotenv": "^16.4.7",
+    "eslint": "^9.17.0",
+    "eslint-plugin-playwright": "^2.1.0",
+    "globals": "^15.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.3.0",
+    "prettier": "^3.4.2"
+  },
+  "lint-staged": {
+    "*.js": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,yml,yaml,md}": [
+      "prettier --write"
+    ]
+  }
+}

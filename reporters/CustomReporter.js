@@ -24,14 +24,9 @@ export default class CustomReporter {
    * @param {import('@playwright/test/reporter').FullConfig} config
    * @param {import('@playwright/test/reporter').Suite} suite
    */
-  onBegin(config, suite) {
+  onBegin(_config, suite) {
     this.startTime = performance.now();
     this.totalTests = suite.allTests().length;
-    for (const project of config.projects) {
-      if (project.name) {
-        this.projects.add(project.name);
-      }
-    }
   }
 
   /**

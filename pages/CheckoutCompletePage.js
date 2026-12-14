@@ -1,4 +1,5 @@
 import { BasePage } from './BasePage.js';
+import { WaitUtil } from '../utils/WaitUtil.js';
 
 /**
  * Page Object representing the Order Confirmation screen (`/checkout-complete.html`).
@@ -49,7 +50,12 @@ export class CheckoutCompletePage extends BasePage {
    * @returns {Promise<boolean>}
    */
   async isConfirmationImageVisible() {
-    return this.helper.isVisible(this.ponyExpressImage);
+    try {
+      await WaitUtil.waitForVisible(this.ponyExpressImage);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   /**

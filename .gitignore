@@ -7,25 +7,24 @@ package-lock.json
 .env.local
 .env.*.local
 
-# Playwright & test artifacts
+# Playwright & test artifacts (keep empty folder placeholders via .gitkeep)
+reports/*
+!reports/.gitkeep
+screenshots/*
+!screenshots/.gitkeep
+videos/*
+!videos/.gitkeep
+traces/*
+!traces/.gitkeep
+
 test-results/
 playwright-report/
+allure-report/
+allure-results/
 blob-report/
 playwright/.cache/
-reports/html-report/
-reports/allure-results/
-reports/allure-report/
-reports/*.log
-reports/*.json
-screenshots/*.png
-videos/*.webm
-traces/*.zip
-
-# Keep empty artifact directories tracked
-!reports/.gitkeep
-!screenshots/.gitkeep
-!videos/.gitkeep
-!traces/.gitkeep
+*.log
+*.zip
 
 # OS & IDE files
 .DS_Store

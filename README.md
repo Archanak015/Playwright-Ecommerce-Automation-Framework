@@ -141,10 +141,14 @@ playwright-ecommerce-automation-framework/
 │   ├── RetryHelper.js
 │   ├── ScreenshotUtil.js
 │   └── WaitUtil.js
-├── reports/                         # HTML, Allure, custom-summary.json & logs
-├── screenshots/                     # Failure screenshots
-├── videos/                          # Failure video recordings
-├── traces/                          # Trace Viewer .zip archives
+├── docs/                            # Representative screenshots for documentation
+│   ├── allure-dashboard.png
+│   ├── html-report.png
+│   └── test-execution.png
+├── reports/                         # Generated locally (git-ignored; keeps .gitkeep)
+├── screenshots/                     # Failure screenshots (git-ignored; keeps .gitkeep)
+├── videos/                          # Failure video recordings (git-ignored; keeps .gitkeep)
+├── traces/                          # Trace Viewer .zip archives (git-ignored; keeps .gitkeep)
 ├── Dockerfile
 ├── docker-compose.yml
 ├── eslint.config.js
@@ -256,7 +260,39 @@ docker run --rm -v "$(pwd)/reports:/app/reports" playwright-ecommerce-qa
 
 ---
 
+## Generate Reports
+
+> **Note:** Full HTML reports, Allure results/reports, failure screenshots, videos, and trace files are **generated locally during test runs** and are intentionally excluded from version control (`.gitignore`) to keep the repository clean and lightweight.
+
+Run the suites and launch interactive reports locally:
+
+```bash
+npm run test:chrome
+npm run test:api
+npm run allure
+```
+
+To open the Playwright HTML report after a run:
+
+```bash
+npm run report
+```
+
+---
+
 ## Sample Reports, Screenshots & CI/CD Artifacts
+
+### Playwright HTML Report
+
+![HTML Report](docs/html-report.png)
+
+### Allure Dashboard
+
+![Allure Dashboard](docs/allure-dashboard.png)
+
+### Test Execution Summary
+
+![Test Execution](docs/test-execution.png)
 
 - **Custom Summary (`reports/custom-summary.json` & Console)**:
 
@@ -275,9 +311,7 @@ Duration    : 58.40s
 ============================================================
 ```
 
-- **Playwright HTML Report**: `reports/html-report/index.html` (`npm run report`)
-- **Allure Report**: `reports/allure-report/index.html` (`npm run allure`)
-- **Failure Artifacts**: Automatically saved to `screenshots/`, `videos/`, `traces/`, and `reports/failures.log`
+- **Local Output Locations (Git-Ignored)**: `reports/html-report/index.html`, `reports/allure-report/index.html`, `screenshots/`, `videos/`, `traces/`, and `reports/failures.log`
 - **CI/CD Pipeline**: `.github/workflows/playwright.yml` executes linting, full tests, Allure generation, and uploads `playwright-html-report`, `allure-report`, and `failure-artifacts` on every `push` and `pull_request`.
 
 ---
